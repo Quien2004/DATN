@@ -11,3 +11,6 @@ pi.local.json
 .codex/
 .vscode/
 /type
+
+/deploy/private/
+/firmware/node/node/node_secrets.h
