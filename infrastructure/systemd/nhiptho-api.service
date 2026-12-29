@@ -1,0 +1,22 @@
+[Unit]
+Description=Nhip Tho FastAPI
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nhiptho-api
+WorkingDirectory=/opt/nhiptho/current
+EnvironmentFile=/etc/nhiptho/api.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/nhiptho/current/.venv/bin/python -m uvicorn apps.api.app.main:app --host 127.0.0.1 --port 8100 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

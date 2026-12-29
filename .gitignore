@@ -14,3 +14,20 @@ pi.local.json
 
 /deploy/private/
 /firmware/node/node/node_secrets.h
+
+# Web / API V2 (keep docs/v2, lockfiles and .env.example tracked)
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+coverage/
+.coverage
+.ruff_cache/
+*.log
+/apps/web/out/
+/apps/web/.env*.local
+*.sqlite3
+*.sqlite3-*
+*.dump

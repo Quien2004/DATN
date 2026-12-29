@@ -1,0 +1,140 @@
+.dashboard{
+  display:grid;grid-template-columns:minmax(0,1.86fr) minmax(345px,1fr);
+  grid-template-areas:"hero hero" "forecast sensors";gap:22px;
+}
+.hero{
+  grid-area:hero;position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;gap:clamp(18px,2.6vw,42px);
+  background:#152f55;color:#fff;border-radius:30px;min-height:316px;
+  padding:34px 3%;box-shadow:var(--shadow);
+}
+.river{
+  --zenith:#3387ce;--middle:#79ceec;--horizon:#ffe1ae;--sun:#fff3be;
+  --far:#729bbe;--near:#477ea8;--city:#27547d;--water:#399bc3;
+  position:absolute;z-index:-2;right:0;top:0;width:66%;height:100%;
+}
+.river.dusk{
+  --zenith:#6159a7;--middle:#fa9394;--horizon:#ffce86;--sun:#fff2ba;
+  --far:#ad719c;--near:#735699;--city:#414478;--water:#b87794;
+}
+.river.night{
+  --zenith:#101e52;--middle:#394995;--horizon:#a881b1;--sun:#e0f7ff;
+  --far:#3c488b;--near:#30386e;--city:#192c5a;--water:#424f99;
+}
+.river.hazy{filter:saturate(.48) sepia(.32)}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#122744 0%,#152f55 34%,#152f55f5 44%,#152f55c9 50%,transparent 69%),
+    linear-gradient(0deg,#111e3c55,transparent 32%);
+}
+.dial{width:clamp(185px,19vw,248px);aspect-ratio:1;position:relative;display:grid;place-content:center;text-align:center;flex:none}
+.dial svg{position:absolute;width:100%;height:100%}
+.pointer{transform-origin:110px 110px;transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.dial strong{font-size:clamp(3.5rem,5.45vw,4.75rem);line-height:1.08;letter-spacing:-.06em;padding-right:.06em}
+.dial span{color:#d2e6ff;font-size:1rem;letter-spacing:.08em;font-weight:500;margin-top:6px}
+.dial-ends{position:absolute;bottom:6%;width:100%;display:flex;justify-content:space-between;padding:0 9%;color:#d2e6ff;font-size:.94rem}
+.summary{width:min(29%,350px);text-shadow:0 1px 4px #0c26477a}
+.eyebrow,.summary h2,.hourly summary{display:flex;align-items:center;gap:10px}
+.eyebrow{color:#d3e7ff;font-size:.9rem;font-weight:500;gap:4px}
+.eyebrow button{color:white}.eyebrow button:hover{background:#ffffff25}
+.summary h2{font-weight:700;letter-spacing:-.045em;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.25}
+.summary h2 i{width:14px;height:14px;flex:none;border-radius:50%}
+.summary>p{margin:12px 0 20px;line-height:1.65;text-wrap:pretty}
+.hourly{font-size:.84rem;width:fit-content}
+.hourly summary{gap:8px;color:#e2efff;border:1px solid #ffffff38;background:#0b20444d;padding:9px 14px;border-radius:24px;width:fit-content}
+.hourly summary:hover{background:#ffffff20}
+.hourly strong{color:white}
+.hourly p{margin-top:10px;line-height:1.65;background:#142344de;padding:12px;border-radius:12px}
+.readings{grid-area:sensors;display:flex;flex-direction:column;gap:20px}
+.readings .card-title{min-height:42px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1}
+.metric{
+  --tone:#55dec6;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  border-radius:18px;background:color-mix(in srgb,var(--tone) 9%,var(--surface));padding:16px;
+}
+.pm10{--tone:#b296ff}.temp{--tone:#ffaf67}.hum{--tone:#68b9ff}
+.metric svg{color:var(--tone);margin-bottom:12px}
+[data-theme=light] .metric svg{color:color-mix(in srgb,var(--tone),#0b203d 45%)}
+[data-theme=light] .metric{background:color-mix(in srgb,var(--tone) 16%,var(--surface))}
+.metric h3,.metric small{font-size:.8rem;color:var(--muted);font-weight:500}
+.metric strong{font-size:1.78rem;letter-spacing:-.05em;line-height:1.35}
+.dashboard .forecast{grid-area:forecast;display:flex;flex-direction:column}
+.forecast{padding-bottom:0}
+.switch{border-radius:14px;background:var(--field);padding:4px}
+.switch button{border-radius:10px;color:var(--muted);padding:8px 15px;font-size:.81rem;font-weight:600}
+.switch [aria-pressed=true]{background:var(--active);color:var(--blue)}
+.switch button:hover{color:var(--ink)}
+.plot{position:relative;margin:8px 6px 48px 38px;height:224px;min-height:166px;color:var(--chart)}
+.dashboard .plot{height:auto;flex:1}
+.plot svg,.bars{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gridline{position:absolute;border-top:1px dashed var(--border);width:100%}
+.gridline span,.bars span{position:absolute;font-size:.75rem;color:var(--muted)}
+.gridline span{right:calc(100% + 12px);transform:translateY(-50%)}
+.bars button{position:absolute;top:0;bottom:0}
+.bars i,.bars b{position:absolute;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.bars i{width:7px;height:7px;border:1.5px solid var(--chart);background:var(--surface);border-radius:50%}
+.bars .chosen{background:linear-gradient(90deg,transparent calc(50% - .5px),var(--muted) 50%,transparent calc(50% + .5px));z-index:1}
+.bars .chosen i{width:13px;height:13px;background:var(--chart);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--chart)}
+.bars b{transform:translate(-50%,calc(-100% - 13px));padding:3px 9px;border-radius:8px;background:var(--chart);color:var(--on-blue);font-size:.8rem}
+.bars span{top:calc(100% + 10px);left:50%;transform:translateX(-50%)}
+.footnote{border-top:1px solid var(--border);padding:10px 0;gap:4px}
+.footnote b{color:var(--ink)}
+.footnote button{gap:5px;color:var(--blue);font-weight:600;min-height:44px}
+.hours button{display:grid;grid-template-columns:24px 1fr 1fr 1fr 20px;gap:12px;align-items:center;text-align:left;width:100%;padding:16px 8px;border-top:1px solid var(--border);font-size:.88rem}
+.hours button:hover,.hours button[aria-pressed=true]{background:var(--soft)}
+.hours i{margin-right:8px}
+@media(max-width:1080px){
+  .dashboard{gap:16px;grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr)}
+  .readings{padding:20px;gap:14px}
+  .metric{padding:13px}
+  .hero{padding:24px 2%;min-height:286px}
+  .summary{width:34%}
+  .hero::before{background:linear-gradient(90deg,#122744,#152f55 34%,#152f55cf 55%,transparent 80%)}
+}
+@media(max-width:900px){
+  .dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "sensors" "forecast"}
+  .readings{padding:0;background:none;border:none;box-shadow:none}
+  .readings .card-title{position:absolute;clip-path:inset(50%);height:1px}
+  .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .metric{padding:16px}
+  .summary{width:40%}
+  .river{width:76%}
+  .hero::before{background:linear-gradient(90deg,#122744,#152f55 26%,#152f55cf 61%,transparent 90%)}
+}
+@media(max-width:680px){
+  .dashboard{gap:14px}
+  .hero{padding:16px 16px clamp(120px,36vw,200px);gap:12px;border-radius:22px;min-height:0}
+  .river{width:116%;height:auto;top:auto;bottom:0;max-width:none}
+  .hero::before{background:linear-gradient(180deg,#122744, #152f55 calc(100% - 46vw),transparent calc(100% - 21vw))}
+  .dial{width:40%}
+  .dial strong{font-size:clamp(2.2rem,9vw,3.2rem)}
+  .dial span{font-size:.76rem;margin-top:3px}
+  .dial-ends{font-size:.75rem;bottom:3%;padding:0 2%}
+  .summary{width:auto;flex:1;min-width:0}
+  .summary h2{font-size:clamp(1.26rem,5vw,1.75rem);gap:6px}
+  .summary h2 i{width:9px;height:9px}
+  .eyebrow{font-size:.73rem;line-height:1.35}
+  .eyebrow button{width:36px}
+  .summary>p{font-size:.82rem;margin:7px 0 10px}
+  .hourly{font-size:.73rem}
+  .hourly summary{padding:9px 10px;gap:5px;min-height:40px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .metric{position:relative;padding:13px 14px;border-radius:16px}
+  .metric svg{position:absolute;right:12px;top:13px;width:19px;height:19px}
+  .metric h3{padding-right:20px}
+  .metric h3,.metric small{font-size:.75rem}
+  .metric strong{font-size:1.42rem}
+  .switch button{font-size:.74rem;padding:8px 10px}
+  .legend{margin:10px 0 22px}
+  .plot,.dashboard .plot{min-height:136px;height:136px;margin-left:30px;margin-right:8px}
+  .bars span.minor{display:none}
+  .bars i{width:5px;height:5px}
+  .hours button{grid-template-columns:1fr 1fr 1fr;font-size:.75rem;gap:6px;padding:13px 0}.hours svg{display:none}
+}
+@media(max-width:425px){
+  .per-hour{display:none}
+  .hero{padding-inline:12px;gap:10px}
+  .summary h2{font-size:clamp(1.12rem,5.2vw,1.36rem);overflow-wrap:anywhere}
+  .eyebrow{justify-content:space-between}
+  .hourly summary{padding-inline:8px}
+}

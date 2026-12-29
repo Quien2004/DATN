@@ -55,7 +55,7 @@ def _loop(status: dict) -> None:
 def ensure_synced() -> dict:
     """Lần đầu: đồng bộ xong rồi mới trả về (web chờ). Sau đó chạy nền định kỳ."""
     status = {"ok_at": None, "error": None}
-    if not PI_CONFIG.exists():
+    if os.getenv("NHIPTHO_EXTERNAL_SYNC") == "1" or not PI_CONFIG.exists():
         return status
     _run_once(status)
     threading.Thread(target=_loop, args=(status,), daemon=True).start()

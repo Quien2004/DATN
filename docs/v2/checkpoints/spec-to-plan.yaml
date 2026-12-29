@@ -1,0 +1,48 @@
+metadata: {generated: "2026-12-29", source_spec: "../plan.md#phạm-vi-và-nguyên-tắc", target_plan: "../plan.md"}
+summary: {total_requirements: 6, covered_requirements: 6, missing_requirements: 0, coverage_percentage: 100}
+requirements:
+  - req_id: REQ-001
+    req_description: "Chốt hiện trạng và dựng khung"
+    priority: P0
+    plan_mapping:
+      phase: Phase-1
+      phase_name: "Chốt hiện trạng và dựng khung"
+      items: [{item_id: "1.1", description: "Chốt hiện trạng và dựng khung"}]
+  - req_id: REQ-002
+    req_description: "Một nguồn dữ liệu chính thức"
+    priority: P0
+    plan_mapping:
+      phase: Phase-2
+      phase_name: "Một nguồn dữ liệu chính thức"
+      items: [{item_id: "2.1", description: "Một nguồn dữ liệu chính thức"}]
+  - req_id: REQ-003
+    req_description: "Tổng quan và dự báo responsive"
+    priority: P0
+    plan_mapping:
+      phase: Phase-3
+      phase_name: "Tổng quan và dự báo responsive"
+      items: [{item_id: "3.1", description: "Tổng quan và dự báo responsive"}]
+  - req_id: REQ-004
+    req_description: "Hoàn thiện Web và tách logic Expo"
+    priority: P1
+    plan_mapping:
+      phase: Phase-4
+      phase_name: "Hoàn thiện Web và tách logic Expo"
+      items: [{item_id: "4.1", description: "Hoàn thiện Web và tách logic Expo"}]
+  - req_id: REQ-005
+    req_description: "Quản trị và tác vụ nền"
+    priority: P1
+    plan_mapping:
+      phase: Phase-5
+      phase_name: "Quản trị và tác vụ nền"
+      items: [{item_id: "5.1", description: "Quản trị và tác vụ nền"}]
+  - req_id: REQ-006
+    req_description: "Chuyển đổi có thể hoàn tác"
+    priority: P0
+    plan_mapping:
+      phase: Phase-6
+      phase_name: "Chuyển đổi có thể hoàn tác"
+      items: [{item_id: "6.1", description: "Chuyển đổi có thể hoàn tác"}]
+missing_requirements: []
+orphan_plan_items: []
+validation: {passed: true, errors: [], warnings: []}
