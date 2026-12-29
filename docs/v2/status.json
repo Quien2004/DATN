@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-29",
+  "scope": "local-preview",
+  "handoff": {"AUTH-01":"done","AUTH-02":"done","HANDOFF":"done"},
+  "adminRepair": {"ADM-01":"done","source":"station","liveHourlyRows":16,"liveCsvRows":16},
+  "visualRefresh": {"UI-01":"done","UI-02":"done","screens":"screens/river-*.png","webPort":3000,"apiPort":8100},
+  "plan": "plan.md",
+  "log": "progress.md",
+  "done": [
+    "T001",
+    "T003",
+    "T004",
+    "T005",
+    "T006",
+    "T007",
+    "T008",
+    "T009",
+    "T010",
+    "T011",
+    "T016"
+  ],
+  "pending": {
+    "T002": "Xác nhận DB, schema, khóa và lịch job 24 giờ ở đúng môi trường.",
+    "T012": "Kiểm thử push thật cùng origin, khi đóng app, cập nhật SW và không gửi trùng.",
+    "T013": "Worker đã có và test mô phỏng; chưa kích hoạt hoặc xác minh lịch đang chạy.",
+    "T014": "Cần DB để xác nhận QC, CSV và mô hình thật để so sánh mô phỏng, SHAP.",
+    "T015": "Kiểm tra TLS, vhost và đường dẫn backend cũ tại staging trước khi đổi lưu lượng."
+  },
+  "verified": {
+    "cleanExtract": {"apiTests":23,"webBuild":true,"typecheck":true,"playwright":15},
+    "temporaryPostgresAuthRestore": true,
+    "mobile": 93,
+    "python": 39,
+    "playwright": 15,
+    "expoExport": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "localRollback": true,
+    "webBuild": true,
+    "liveStationViaExistingPublicApi": true,
+    "adminMetricsRows": 15
+  },
+  "productionChanged": false,
+  "next": "T002: dùng scripts/audit-v2.sql trên bản DB thử hoặc kết nối chỉ đọc đã xác minh; không tự chạy lịch mới."
+}

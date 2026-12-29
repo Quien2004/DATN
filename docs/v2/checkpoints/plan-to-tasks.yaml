@@ -1,0 +1,65 @@
+metadata: {generated: "2026-12-29", source_plan: "../plan.md", target_tasks: "../plan.md"}
+summary: {total_plan_items: 6, covered_plan_items: 6, missing_plan_items: 0, coverage_percentage: 100, total_tasks_generated: 16, orphan_tasks: 0}
+phases:
+  - phase_id: Phase-1
+    phase_name: "Chốt hiện trạng và dựng khung"
+    items:
+      - item_id: "1.1"
+        description: "Chốt hiện trạng và dựng khung"
+        tasks:
+          - {"task_id":"T001","description":"Lập bảng màn hình, thao tác, API, khóa lưu trữ, thông báo và lệnh chạy cũ trong `docs/v2/baseline.md`. Lưu ảnh trước sửa ở 390 và 1440 px; chạy lại bộ test JS và Python, ghi cả lỗi môi trường."}
+          - {"task_id":"T002","description":"So sánh chỉ đọc schema, khóa duy nhất, nguồn chạy, số mốc mỗi lần phát hành và lịch job local/VPS; ghi sai khác vào `docs/v2/data-audit.md`. Kiểm kê script triển khai thiếu, không chạy deploy để thử."}
+          - {"task_id":"T003","description":"Tạo `apps/web/package.json`, `apps/web/src/app/layout.tsx`, cấu hình TypeScript nghiêm ngặt, Tailwind và lệnh dev/build/test trong `apps/web/README.md`. Không đổi lockfile và lệnh chạy Expo."}
+  - phase_id: Phase-2
+    phase_name: "Một nguồn dữ liệu chính thức"
+    items:
+      - item_id: "2.1"
+        description: "Một nguồn dữ liệu chính thức"
+        tasks:
+          - {"task_id":"T004","description":"Tạo `apps/api/app/modules/stations/repository.py` và `schemas.py`; dùng lại truy vấn đọc, tách phần tạo SHAP khỏi request. Đọc bản XGB đủ 1–24h cùng issued_at và origin_utc, không trộn lần chạy hoặc lấy chạy bù. Nếu schema thiếu, lập migration tương thích riêng sau sao lưu và thử phục hồi; không tự gắn nhãn dữ liệu cũ."}
+          - {"task_id":"T005","description":"Tạo `apps/api/app/main.py`, `apps/api/app/modules/stations/router.py` và `apps/api/tests/test_stations.py`. Phục vụ GET /api/v1/stations/{id}/snapshot, /dust và /history?day=YYYY-MM-DD dưới cùng tiền tố trạm. Giữ /station/node01, ?day= và /dust qua lớp tương thích hoặc backend cũ. Đối chiếu phản hồi bằng cùng bộ dữ liệu."}
+  - phase_id: Phase-3
+    phase_name: "Tổng quan và dự báo responsive"
+    items:
+      - item_id: "3.1"
+        description: "Tổng quan và dự báo responsive"
+        tasks:
+          - {"task_id":"T006","description":"Tạo `apps/web/src/app/globals.css` và `apps/web/src/components/layout/AppShell.tsx`. Dùng font hỗ trợ tiếng Việt, thang chữ/khoảng cách thống nhất, màu trạng thái kèm chữ. Desktop có điều hướng ngang, nội dung hai cột; mobile một cột, ưu tiên cảnh báo và số đo, không ép desktop vào 560px."}
+          - {"task_id":"T007","description":"Ghép `apps/web/src/app/page.tsx` từ các khối trong `apps/web/src/features/air-quality/` và `features/forecast/` cùng cấp. Đầu trang: trạm, thời điểm đo, cảnh báo, AQI và khuyến nghị; tiếp theo PM2.5, PM10, nhiệt độ, độ ẩm và biểu đồ. Phân biệt AQI ước tính tức thời, NowCast theo giờ và dự báo quy đổi PM2.5."}
+          - {"task_id":"T008","description":"Nối `apps/web/src/features/air-quality/useStation.ts` với API. Làm mới cảnh báo 10 giây, snapshot 60 giây; dừng khi ẩn, tải lại khi quay về, tránh ghi đè mẫu mới bằng mẫu cũ. Hiển thị đang tải, mất kết nối, dữ liệu cũ, thiếu cảm biến và nút thử lại."}
+          - {"task_id":"T009","description":"Viết `apps/web/tests/overview.spec.ts`; chụp ảnh đối chiếu tại 360, 390, 768, 1440 px. Kiểm tra bàn phím, chữ lớn, tràn ngang, nhãn đơn vị, khoảng trống biểu đồ, cảnh báo bụi ưu tiên và không gợi ý giờ ra ngoài khi dự báo cũ."}
+  - phase_id: Phase-4
+    phase_name: "Hoàn thiện Web và tách logic Expo"
+    items:
+      - item_id: "4.1"
+        description: "Hoàn thiện Web và tách logic Expo"
+        tasks:
+          - {"task_id":"T010","description":"Tách logic thuần vào `packages/domain/src/index.ts` theo từng nhóm, duy trì module xuất lại cho Expo và chạy test cũ sau mỗi lần. Không đưa React Native, lưu trữ hoặc push vào domain."}
+          - {"task_id":"T011","description":"Tạo các trang history, assistant, profile, outings và inbox trong `apps/web/src/app/`. Tách màn hình Expo vào `mobile/src/features/` mà không đổi điểm khởi động. Đối chiếu đổi ngày, hỏi tiếp, lịch lặp, nhật ký, VI/EN, chữ lớn, đọc nội dung và xóa dữ liệu."}
+          - {"task_id":"T012","description":"Tạo `apps/web/src/lib/storage.ts` và `apps/web/public/sw.js`. Xác minh định dạng khóa cũ trên cùng origin, đọc tương thích trước khi ghi, không xóa bản cũ. Giữ manifest, đăng ký/hủy push, mở thông báo và chống gửi trùng."}
+  - phase_id: Phase-5
+    phase_name: "Quản trị và tác vụ nền"
+    items:
+      - item_id: "5.1"
+        description: "Quản trị và tác vụ nền"
+        tasks:
+          - {"task_id":"T013","description":"Xác minh job thực tế trước khi bổ sung. Tách đồng bộ, QC và phát hành dự báo khỏi vòng đời UI; mô tả lịch, khóa chống chạy trùng và phục hồi trong `docs/v2/jobs.md`."}
+          - {"task_id":"T014","description":"Bảo vệ API quản trị tại `apps/api/app/modules/admin/router.py` và trang `apps/web/src/app/admin/page.tsx`. Chuyển bảng lọc, CSV, khoảng trống, QC, thực đo–dự báo, SHAP và sai số kèm nguồn, số mẫu, kỳ đánh giá. Mô phỏng tách khỏi dự báo chính thức."}
+  - phase_id: Phase-6
+    phase_name: "Chuyển đổi có thể hoàn tác"
+    items:
+      - item_id: "6.1"
+        description: "Chuyển đổi có thể hoàn tác"
+        tasks:
+          - {"task_id":"T015","description":"Chuẩn bị `infrastructure/nginx/nhiptho.conf` và `docs/v2/release.md`. Chạy V2 ở địa chỉ thử riêng, kiểm tra HTTPS, cấu hình bí mật phía server, health check, giữ API Expo và đường dẫn push. Không dùng script đồng bộ bundle Expo để ghi đè Next.js."}
+          - {"task_id":"T016","description":"Diễn tập chuyển và quay lại trên môi trường thử; ghi kết quả vào `docs/v2/release.md`. Cập nhật `README.md` với hướng dẫn cài, chạy, test và sơ đồ thư mục. Chỉ di chuyển từng thư mục cũ sau khi sửa các đường dẫn import, script và kiểm tra lại."}
+missing_plan_items: []
+orphan_tasks: []
+upstream_trace:
+  - {plan_item: "1.1", source_requirements: [REQ-001], tasks: [T001, T002, T003]}
+  - {plan_item: "2.1", source_requirements: [REQ-002], tasks: [T004, T005]}
+  - {plan_item: "3.1", source_requirements: [REQ-003], tasks: [T006, T007, T008, T009]}
+  - {plan_item: "4.1", source_requirements: [REQ-004], tasks: [T010, T011, T012]}
+  - {plan_item: "5.1", source_requirements: [REQ-005], tasks: [T013, T014]}
+  - {plan_item: "6.1", source_requirements: [REQ-006], tasks: [T015, T016]}
+validation: {passed: true, errors: [], warnings: []}

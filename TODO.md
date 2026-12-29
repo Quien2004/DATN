@@ -1,5 +1,7 @@
 # TODO – Đồ án IoT giám sát, dự báo và cảnh báo chất lượng không khí tại Đà Nẵng
 
+**29/12/2026 · [Kế hoạch Nhịp Thở V2](docs/v2/plan.md)** — giao diện Next.js, API và cấu trúc mã nguồn. Đối chiếu luồng 3 mốc với 24 mốc trước khi áp dụng tiêu chí số dòng dự báo bên dưới.
+
 **Rà soát ngày 18/12/2026** · Giờ Việt Nam (UTC+7) trừ khi ghi khác · Hạn nộp và bảo vệ chưa xác nhận.
 
 **Việc tiếp theo** là tách dự báo chạy bù khỏi dự báo trực tiếp, sau đó ghi dự báo tự động mỗi giờ để đánh giá trên số đo thật.

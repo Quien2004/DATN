@@ -3,6 +3,7 @@ const { execFile } = require("node:child_process");
 const path = require("node:path");
 const config = getDefaultConfig(__dirname);
 const root = path.resolve(__dirname, "..");
+config.watchFolders = [...config.watchFolders, path.join(root, "packages/domain")];
 function snapshotReader(ttl, ...args) {
   let pending,
     cached,

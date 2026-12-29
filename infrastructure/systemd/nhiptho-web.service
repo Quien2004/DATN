@@ -1,0 +1,21 @@
+[Unit]
+Description=Nhip Tho Next.js
+After=network-online.target nhiptho-api.service
+
+[Service]
+Type=simple
+User=nhiptho-web
+WorkingDirectory=/opt/nhiptho/current/apps/web
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

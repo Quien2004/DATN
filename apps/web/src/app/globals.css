@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg:#0b1326; --bar:#0f1a30; --surface:#14213a; --soft:#1d2e4b;
+  --ink:#f4f8ff; --muted:#afc0db; --blue:#5ce5ce; --on-blue:#092639;
+  --border:#2a3a56; --focus:#78b8ff; --chart:#58ddca;
+  --active:#163941; --field:#0f1b31; --error:#ffadb1;
+  --shadow:0 16px 42px #030b1b24;
+}
+:root[data-theme="light"] {
+  color-scheme:light;
+  --bg:#edf4fa; --bar:#fff; --surface:#fff; --soft:#edf3fa;
+  --ink:#14294b; --muted:#526681; --blue:#006f69; --on-blue:#fff;
+  --border:#d7e3ef; --focus:#2366c8; --chart:#008579;
+  --active:#d8f6ef; --field:#f7fafd; --error:#ac2744;
+  --shadow:0 14px 34px #1d43620c;
+}
+.large{font-size:120%}
+body{
+  background:var(--bg); color:var(--ink); font:400 1rem/1.55 "Be Vietnam Pro",sans-serif;
+  font-variant-numeric:tabular-nums; min-height:100dvh;
+}
+button,summary,input[type=date],input[type=checkbox],select{cursor:pointer}
+button,summary,a{transition:background-color .18s,color .18s,opacity .18s}
+button:active:not(:disabled){opacity:.7}
+button:disabled{cursor:wait}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{width:min(1216px,92%);margin:auto}
+header{background:var(--bar);border-bottom:1px solid var(--border)}
+.top,nav,.brand,.network,.location,h1,.update,.actions,.card-title,.card-title h2,.switch,.footnote,.footnote button,.axis,footer{display:flex;align-items:center}
+.top,.location,.card-title,.footnote,.axis,footer{justify-content:space-between}
+.top{min-height:80px;gap:16px}
+.brand{font-size:1.45rem;font-weight:700;letter-spacing:-.9px;gap:10px;white-space:nowrap}
+.brand svg,h1 svg,.card-title h2 svg,.tool h2 svg{color:var(--blue)}
+nav{gap:6px}
+nav button,.network{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.88rem;font-weight:500}
+nav button{padding:0 clamp(10px,1.2vw,20px);min-height:44px;border-radius:14px;white-space:nowrap}
+nav button:hover,.actions button:hover,.update button:hover{background:var(--soft);color:var(--ink)}
+nav button[aria-current],.actions button[aria-current]{color:var(--blue);background:var(--active)}
+.actions{gap:8px}
+.actions button,.update button,.eyebrow button{
+  position:relative;display:grid;place-items:center;width:44px;height:44px;
+  color:var(--muted);border-radius:50%;flex-shrink:0;
+}
+.actions button:last-child:not(.theme){color:var(--blue);background:var(--active);border:1px solid var(--border)}
+.actions sup{position:absolute;top:0;right:0;padding:4px 5px;background:#b3244c;border-radius:12px;color:white;font-size:.68rem;line-height:1}
+.to-dark,[data-theme=light] .to-light{display:none}
+[data-theme=light] .to-dark{display:block}
+.network{font-size:.8rem;gap:10px;padding-right:20px;border-right:1px solid var(--border)}
+.network b,.hours i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#93a2b8}
+.network .online{background:#28cd95;box-shadow:0 0 0 4px #23d7991f}
+.location{margin:22px 0 18px;gap:8px;flex-wrap:wrap}
+h1{font-size:1.38rem;font-weight:600;gap:9px;letter-spacing:-.55px}
+.update{gap:18px;color:var(--muted);font-size:.82rem}
+.update button{margin-left:-12px;border:1px solid var(--border);width:38px;height:38px}
+.notice{padding:14px 18px;border-radius:14px;background:#ffebcf;color:#7e3205;margin-bottom:14px}
+.notice button{font-weight:600;text-decoration:underline}
+.card{min-width:0;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:24px;padding:24px 28px}
+.card-title,.footnote{gap:12px;flex-wrap:wrap}
+.card-title h2{gap:10px;font-size:1.15rem;font-weight:600;letter-spacing:-.4px}
+.card-title h2 svg{width:22px}
+.empty{padding:56px 0;text-align:center;color:var(--muted)}
+.legend,.footnote,.axis,footer{color:var(--muted);font-size:.84rem}
+.legend{margin:8px 0 28px;min-height:21px}
+input[type=date]{border:1px solid var(--border);padding:10px;border-radius:12px;background:var(--field)}
+.history{width:100%;height:210px;color:var(--chart);background:repeating-linear-gradient(0deg,transparent 0 51px,var(--border) 51px 52px)}
+.history path{vector-effect:non-scaling-stroke}
+table{width:100%;margin:22px 0 0;font-size:.87rem;text-align:right}
+td,th{padding:13px 10px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:500;background:var(--soft)}
+td:first-child,th:first-child{text-align:left}
+tbody tr:hover{background:var(--field)}
+footer{margin:22px 0 0;padding-bottom:32px;font-size:.77rem;gap:6px;flex-wrap:wrap}
+.panel-view,.dashboard{animation:show .23s ease-out}
+@keyframes show{from{opacity:.6;transform:translateY(4px)}}
+@media(max-width:1160px),(max-width:1320px) and (min-resolution:1.3dppx){
+  nav{gap:2px}nav button{padding:0 9px}
+  .actions{gap:3px}
+}
+@media(max-width:1020px){
+  .top{min-height:68px}
+  .station{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  nav{position:fixed;z-index:8;bottom:0;left:0;right:0;justify-content:space-evenly;background:var(--bar);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #030d2012}
+  nav button{flex:1;max-width:132px;flex-direction:column;gap:4px;padding:8px 0;font-size:.78rem;white-space:normal;line-height:1.25}
+  nav svg{width:21px;height:21px}
+  .network{display:none}
+}
+@media(max-width:680px){
+  .wrap{width:calc(100% - 32px)}
+  .brand{font-size:1.18rem;gap:6px}.brand svg{width:30px}
+  .top{gap:4px;min-height:64px}
+  .actions{gap:0}
+  nav button{font-size:clamp(11px,3vw,.8rem);letter-spacing:-.25px}
+  .location{margin:14px 0 12px;gap:2px}
+  h1{font-size:1rem;gap:5px}h1 svg{width:18px}
+  .update{font-size:.75rem;gap:4px}.update button{border:none;margin:0;width:44px;height:44px}
+  .card{padding:18px 16px;border-radius:20px}
+  .card-title{gap:6px}.card-title h2{font-size:1rem;gap:7px}.card-title h2 svg{width:18px}
+  .legend,.footnote,.axis,footer{font-size:.76rem}
+  table{font-size:.74rem;table-layout:fixed}
+  th,td{overflow-wrap:anywhere;padding:12px 4px}
+}
+@media(max-width:460px){
+  .station .location{display:block;position:relative}
+  .update{justify-content:space-between;padding-left:23px;min-height:22px}
+  .update button{position:absolute;right:2px;top:0;height:44px;width:44px;background:var(--surface)}
+  .station h1{padding-right:42px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -43,6 +43,7 @@ if str(SRC_DIR) not in sys.path:
 
 from aqi import calc_pm25_aqi, get_aqi_category  # noqa: E402
 from hourly_table import show_hourly_table  # noqa: E402
+from forecast_snapshot import LATEST_ISSUE_SQL  # noqa: E402
 from auto_sync import ensure_synced, show_sync_status  # noqa: E402
 from predict import (  # noqa: E402
     PM25_ALERT_THRESHOLD,
@@ -325,6 +326,22 @@ def _run_select_df(sql: str, params: tuple[Any, ...] = ()) -> tuple[pd.DataFrame
                 conn.close()
             except Exception:
                 pass
+
+
+def latest_issue(device_id: str):
+    frame, error = _run_select_df(LATEST_ISSUE_SQL, (device_id,))
+    if error or frame.empty:
+        return None
+    row = frame.iloc[0]
+    return row["issued_at"], row["origin_utc"]
+
+
+@st.fragment(run_every=60)
+def watch_forecast(device_id: str, current):
+    """Refresh only for a newer complete publication, never on DB failure."""
+    version = latest_issue(device_id)
+    if version is not None and version > current:
+        st.rerun()
 
 
 @st.cache_data(ttl=CACHE_TTL_SECONDS, show_spinner=False)
@@ -1313,6 +1330,10 @@ def render_app() -> None:
     freq, step_label = choose_resample_rule(start_utc, end_utc)
 
     # Fetch DB data (read-only, cached 60s)
+    # Legacy installations may not have the published 24-hour feed yet.
+    publication = latest_issue(selected_device)
+    if publication is not None:
+        watch_forecast(selected_device, publication)
     latest_agg_df, err1 = fetch_latest_agg(selected_device)
     latest_aqi_df, err2 = fetch_latest_aqi(selected_device)
     agg_df, err3 = fetch_agg_1min(selected_device, start_utc.isoformat(), end_utc.isoformat())
